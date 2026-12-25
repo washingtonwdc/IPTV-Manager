@@ -1,5 +1,6 @@
 {
   "name": "iptv-manager",
+  "version": "26.9.14",
   "type": "module",
   "engines": {
     "node": ">=24.0.0"

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Fixed M3U parsing aborting on a malformed percent-escape in a
+  `#KODIPROP ... manifest_headers` header: the raw header value is now kept
+  and the channel is preserved (version 26.9.14, patch over Stable-26.09.13).
+
 - Restored self-contained Docker/Portainer deployment without external sandbox
   files. Personal ChatGPT host setup now uses an explicit Compose overlay;
   standard stacks retain Docker security defaults and AI API connections.
