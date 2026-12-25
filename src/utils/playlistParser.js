@@ -76,8 +76,8 @@ class M3uParser {
         headers.forEach(h => {
           const hParts = h.split('=');
           if (hParts.length >= 2) {
-            const hKey = decodeURIComponent(hParts[0]);
-            const hVal = decodeURIComponent(hParts.slice(1).join('='));
+            const hKey = safeDecodeURIComponent(hParts[0]);
+            const hVal = safeDecodeURIComponent(hParts.slice(1).join('='));
             this.currentHeaders[hKey] = hVal;
           }
         });
@@ -181,5 +181,15 @@ function parseAttributes(attrs, currentChannel) {
       else if (key === 'tvg-logo') currentChannel.logo = val;
       else if (key === 'tvg-id') currentChannel.epg_id = val;
       else if (key === 'tvg-name') currentChannel.tvg_name = val;
+  }
+}
+
+// A malformed % escape in a user-supplied playlist header must not abort
+// parsing the whole playlist: keep the raw value instead of throwing URIError.
+function safeDecodeURIComponent(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
   }
 }

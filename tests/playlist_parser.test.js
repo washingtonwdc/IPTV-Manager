@@ -42,6 +42,20 @@ describe('Playlist Parser', () => {
     expect(resultStream.categories).toEqual(result.categories);
   });
 
+  it('should keep the channel when a manifest header has malformed percent-encoding', () => {
+    const m3u = `#EXTM3U
+#EXTINF:-1,Malformed Header Channel
+#KODIPROP:inputstream.adaptive.manifest_headers=User-Agent=Mozilla%2F5.0&X-Broken=100%zz
+http://server.com/malformed.m3u8
+`;
+    const result = parseM3u(m3u);
+
+    expect(result.channels.length).toBe(1);
+    expect(result.channels[0].name).toBe('Malformed Header Channel');
+    expect(result.channels[0].metadata.http_headers['User-Agent']).toBe('Mozilla/5.0');
+    expect(result.channels[0].metadata.http_headers['X-Broken']).toBe('100%zz');
+  });
+
   it('should handle invalid M3U header in stream', async () => {
     const invalidM3u = `#EXTINF:0,Test\nhttp://test.com`;
     const streamInvalid = Readable.from([invalidM3u]);
